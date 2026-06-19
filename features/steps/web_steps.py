@@ -107,6 +107,51 @@ def step_impl(context, element_name):
 ## UPDATE CODE HERE ##
 
 ##################################################################
+# Button Steps
+##################################################################
+
+@when('I press the "{button}" button')
+def step_impl(context, button):
+    """Press a button"""
+    button_id = button.lower() + "-btn"
+    element = WebDriverWait(context.driver, context.wait_seconds).until(
+        expected_conditions.presence_of_element_located((By.ID, button_id))
+    )
+    element.click()
+
+##################################################################
+# Flash Message
+##################################################################
+
+@then('I should see the message "{message}"')
+def step_impl(context, message):
+    """Check the flash message"""
+    element = WebDriverWait(context.driver, context.wait_seconds).until(
+        expected_conditions.presence_of_element_located((By.ID, "flash_message"))
+    )
+    assert message in element.text
+
+##################################################################
+# Results Table
+##################################################################
+
+@then('I should see "{text}" in the results')
+def step_impl(context, text):
+    """Check that text exists in the search results"""
+    element = WebDriverWait(context.driver, context.wait_seconds).until(
+        expected_conditions.presence_of_element_located((By.ID, "search_results"))
+    )
+    assert text in element.text
+
+@then('I should not see "{text}" in the results')
+def step_impl(context, text):
+    """Check that text does not exist in the search results"""
+    element = WebDriverWait(context.driver, context.wait_seconds).until(
+        expected_conditions.presence_of_element_located((By.ID, "search_results"))
+    )
+    assert text not in element.text
+
+##################################################################
 # This code works because of the following naming convention:
 # The id field for text input in the html is the element name
 # prefixed by ID_PREFIX so the Name field has an id='pet_name'
